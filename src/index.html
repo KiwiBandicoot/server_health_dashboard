@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Server Health Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .card { background: #1e293b; padding: 1.25rem; border-radius: 8px; border: 1px solid #334155; }
+    .metric { font-size: 1.6rem; font-weight: bold; color: #38bdf8; margin-top: 0.5rem; }
+    .sub { font-size: 0.85rem; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <h1 id="hostname">Loading...</h1>
+  <p class="sub" id="os"></p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="sub">CPU Usage</div>
+      <div class="metric" id="cpu">--%</div>
+    </div>
+    <div class="card">
+      <div class="sub">Memory</div>
+      <div class="metric" id="ram">-- / -- MB</div>
+    </div>
+    <div class="card">
+      <div class="sub">System Uptime</div>
+      <div class="metric" id="sys-uptime">--</div>
+    </div>
+    <div class="card">
+      <div class="sub">App Uptime</div>
+      <div class="metric" id="app-uptime">--</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 1rem;">
+    <div class="sub">Storage</div>
+    <ul id="disks" style="padding-left: 1.2rem; margin-bottom: 0;"></ul>
+  </div>
+
+  <script>
+    function formatUptime(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      return `${hrs}h ${mins}m ${secs}s`;
+    }
+
+    async function update() {
+      const res = await fetch('/api/health');
+      const data = await res.json();
+      document.getElementById('hostname').textContent = data.hostname;
+      document.getElementById('os').textContent = data.os_version;
+      document.getElementById('cpu').textContent = data.cpu_usage_percent.toFixed(1) + '%';
+      document.getElementById('ram').textContent = `${data.memory_used_mb} / ${data.memory_total_mb} MB`;
+      document.getElementById('sys-uptime').textContent = formatUptime(data.system_uptime_seconds);
+      document.getElementById('app-uptime').textContent = formatUptime(data.app_uptime_seconds);
+      document.getElementById('disks').innerHTML = data.disks
+        .map(d => `<li><strong>${d.mount_point}</strong>: ${d.available_gb} GB free / ${d.total_gb} GB</li>`)
+        .join('');
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>

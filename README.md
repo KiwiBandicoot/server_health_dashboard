@@ -3,8 +3,8 @@ project:
   name: Server Health Dashboard
   description: >-
     A lightweight, single-binary web dashboard built in Rust for monitoring
-    real-time server telemetry. Powered by axum, tokio, and sysinfo, it serves
-    both a JSON API and a live browser UI.
+    real-time server telemetry but actually just monitors my PC. Powered by
+    axum, tokio, and sysinfo, it serves both a JSON API and a live browser UI.
 
 features:
   - name: Live Telemetry

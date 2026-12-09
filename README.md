@@ -1,0 +1,27 @@
+```yaml
+project:
+  name: Server Health Dashboard
+  description: >-
+    A lightweight, single-binary web dashboard built in Rust for monitoring
+    real-time server telemetry. Powered by axum, tokio, and sysinfo, it serves
+    both a JSON API and a live browser UI.
+
+features:
+  - name: Live Telemetry
+    details: Tracks CPU usage, memory consumption, and disk storage.
+  - name: Dual Uptime
+    details: Displays both host OS uptime and dashboard process uptime.
+  - name: Self-Contained
+    details: >-
+      Embeds the frontend into the compiled binary in release builds while
+      supporting instant HTML reloads during development.
+
+quick_start:
+  commands:
+    production: cargo run
+    development: cargo watch -x run
+  endpoints:
+    dashboard_ui: http://localhost:3000
+    json_api: http://localhost:3000/api/health
+
+```

@@ -13,12 +13,12 @@ Version 0.1.4:
             back end folder.
   outcome: Success upon initial trial. index.html was successfully nested and visually unchanged.
 
-Version 0.1.3
+Version 0.1.3:
   decision/feature: implement time in hours, minutes seconds rather than just hours. This lead to 
             making duel uptime also being recorded of the server and os.
   outcome: two new ui features of os uptime and server uptime. Looks neat.
 
-Version 0.1.2
+Version 0.1.2:
   decision: Get proof of concept running in localhost to see if I could do it.
   features: Basic uptime metrics to record the server, which really was just my PC.
   outcome: it functions in localhost.

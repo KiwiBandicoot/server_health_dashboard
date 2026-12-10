@@ -1,4 +1,4 @@
-'''yaml
+```yaml
 document:
   title: Server Health Dashboard Design Decisions
   format: yaml because its pretty

@@ -41,6 +41,9 @@
 
   <script>
     function formatUptime(totalSeconds) {
+      if (typeof totalSeconds !== 'number' || Number.isNaN(totalSeconds)) {
+        return '--';
+      }
       const hrs = Math.floor(totalSeconds / 3600);
       const mins = Math.floor((totalSeconds % 3600) / 60);
       const secs = totalSeconds % 60;
@@ -48,8 +51,7 @@
     }
 
     async function update() {
-      const res = await fetch('/api/health');
-      const data = await res.json();
+      const data = await window.__TAURI__.core.invoke('get_health');
       document.getElementById('hostname').textContent = data.hostname;
       document.getElementById('os').textContent = data.os_version;
       document.getElementById('cpu').textContent = data.cpu_usage_percent.toFixed(1) + '%';

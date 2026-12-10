@@ -17,11 +17,17 @@ features:
       supporting instant HTML reloads during development.
 
 quick_start:
+  prerequisites:
+    - Rust with Cargo
+    - Tauri 2 CLI
   commands:
-    production: cargo run
-    development: cargo watch -x run
-  endpoints:
-    dashboard_ui: http://localhost:3000
-    json_api: http://localhost:3000/api/health
+    development:
+      shell: cd src-tauri
+      then: cargo tauri dev
+    production:
+      shell: cd src-tauri
+      then: cargo tauri build
+  application:
+    delivery: desktop_window
 
 ```

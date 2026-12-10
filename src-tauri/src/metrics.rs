@@ -1,7 +1,9 @@
+use serde::Serialize;
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 use sysinfo::{Disks, System};
 
+#[derive(Serialize)]
 pub struct HealthMetrics {
     pub hostname: String,
     pub os_version: String,
@@ -13,6 +15,7 @@ pub struct HealthMetrics {
     pub disks: Vec<DiskInfo>,
 }
 
+#[derive(Serialize)]
 pub struct DiskInfo {
     pub mount_point: String,
     pub available_gb: u64,
@@ -49,40 +52,5 @@ pub fn collect_metrics(state: &SharedState) -> HealthMetrics {
         memory_used_mb: sys.used_memory() / 1_048_576,
         memory_total_mb: sys.total_memory() / 1_048_576,
         disks,
-    }
-}
-
-impl serde::Serialize for HealthMetrics {
-    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
-    where
-        S: serde::Serializer,
-    {
-        use serde::ser::SerializeStruct;
-
-        let mut state = serializer.serialize_struct("HealthMetrics", 8)?;
-        state.serialize_field("hostname", &self.hostname)?;
-        state.serialize_field("os_version", &self.os_version)?;
-        state.serialize_field("system_uptime_seconds", &self.system_uptime_seconds)?;
-        state.serialize_field("app_uptime_seconds", &self.app_uptime_seconds)?;
-        state.serialize_field("cpu_usage_percent", &self.cpu_usage_percent)?;
-        state.serialize_field("memory_used_mb", &self.memory_used_mb)?;
-        state.serialize_field("memory_total_mb", &self.memory_total_mb)?;
-        state.serialize_field("disks", &self.disks)?;
-        state.end()
-    }
-}
-
-impl serde::Serialize for DiskInfo {
-    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
-    where
-        S: serde::Serializer,
-    {
-        use serde::ser::SerializeStruct;
-
-        let mut state = serializer.serialize_struct("DiskInfo", 3)?;
-        state.serialize_field("mount_point", &self.mount_point)?;
-        state.serialize_field("available_gb", &self.available_gb)?;
-        state.serialize_field("total_gb", &self.total_gb)?;
-        state.end()
     }
 }

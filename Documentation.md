@@ -1,3 +1,4 @@
+'''yaml
 document:
   title: Server Health Dashboard Design Decisions
   format: yaml because its pretty
@@ -23,3 +24,4 @@ Version 0.1.2
   outcome: it functions in localhost.
 
 Version 0.1.1 & Version 0.1.0: Generic initial rust cargo build.
+'''

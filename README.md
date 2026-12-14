@@ -44,7 +44,7 @@ Build! --> From `src-tauri`, build the production app and its platform-specific 
 ```shell
 cargo tauri build
 ```
-
+```yaml
 The production frontend is built from `ui` and packaged with the Tauri app.
 
 ```

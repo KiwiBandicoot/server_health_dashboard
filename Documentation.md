@@ -17,7 +17,6 @@ Version 0.1.5:
     +Frontend is now split into HTML, TypeScript, and CSS source files, with Vite
      building the TypeScript into browser-ready assets for Tauri. The TypeScript check
      and frontend production build pass; remote server monitoring remains future work.
-    +Executable "server_health_dashboard.exe" now located in ./relase
 
 Version 0.1.4:
   decision:

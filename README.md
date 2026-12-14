@@ -20,7 +20,11 @@ quick_start:
   prerequisites:
     - Rust with Cargo
     - Tauri 2 CLI
+    - Node.js with npm
   commands:
+    install_frontend:
+      shell: cd ui
+      then: npm install
     development:
       shell: cd src-tauri
       then: cargo tauri dev

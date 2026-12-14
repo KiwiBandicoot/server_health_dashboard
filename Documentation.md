@@ -6,6 +6,18 @@ document:
   scope: Current implementation in the Tauri application workspace
   last_reviewed: 2026-12-10
 
+Version 0.1.5:
+  Issue Identified:
+    + fix the frontend as it is just a single basic page that limits the backends ability to grow.
+    + Identified the need to change the app from monitoring my desktop to monitoring servers remotly
+  Decision:
+    +Focux on fixing the front end into something practical.
+  outcome: 
+    +Frontend is now split into HTML, TypeScript, and CSS source files, with Vite
+     building the TypeScript into browser-ready assets for Tauri. The TypeScript check
+     and frontend production build pass; remote server monitoring remains future work.
+    +Executable "server_health_dashboard.exe" now located in ./relase
+
 Version 0.1.4:
   decision:
     + pivot to Tauri so as to run this in a desktop application rather than localhost.

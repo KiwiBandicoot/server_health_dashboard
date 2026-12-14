@@ -29,21 +29,21 @@ Install the frontend dependencies:
 ```shell
 cd ui
 npm install
+```
 ```yaml
-
 Start the desktop app:
-
+```
 ```shell
 cd ../src-tauri
 cargo tauri dev
+```
+
 ```yaml
-
-
 Build! --> From `src-tauri`, build the production app and its platform-specific bundle:
-
+```
 ```shell
 cargo tauri build
-```yaml
+```
 
 The production frontend is built from `ui` and packaged with the Tauri app.
 
